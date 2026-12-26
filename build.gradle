@@ -50,3 +50,8 @@ processResources {
     inputs.properties replaceProperties
     filesMatching(['META-INF/neoforge.mods.toml']) { expand replaceProperties }
 }
+
+// The generated skin is also part of the main resources consumed by the sources archive.
+tasks.named("sourcesJar") {
+    dependsOn tasks.named("generateCompanionSkin")
+}
