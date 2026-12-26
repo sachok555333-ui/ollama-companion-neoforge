@@ -31,7 +31,7 @@ tasks.register("generateCompanionSkin") {
     doLast {
         def target = skinFile.get().asFile
         target.parentFile.mkdirs()
-        target.bytes = java.util.Base64.getDecoder().decode("iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAACB0lEQVR42u2bPywDURzHfycSDJpLSESjOoiErY1BNJFIDIYuEo1I")
+        target.bytes = java.util.Base64.getDecoder().decode("iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAACB0lEQVR42u2bPywDURzHfycSDJpLSESjOoiErY1BNJFIDIYuEo1ImtBZI8RiwIRIl5rKKqRbBwYRQdIFZbGpRG5QVIThootONfV4T72rvkvQ+36mvj/3u3vfe7/f7967q0Im+DpaCqL2mUC/8PjRSEIhCczOf6o9SdmvIZsDASAABIAAEMDO1F5uzgnzbHhpk4iIWtV6pv5Rf7Mkj/N2eczOM9LjLsgcjxlQbseFqbGSM6PqY0BsMUS7qQuarQsadW3+SapbPqTYYsgeQfB+b11YtkUWiObjdJPW6CatGWVbxYDA/Nan0gklVsbtJUC1DJjny1raMzDB5NWcdsS0a3cPwvW3b25HmJcz5wfieJPcENrP7K8x9lPJE6n9BzwKQwCbo3R4/IxPNarNTIec/iI0kFfbmbLD1UVERPHBLFMfPHYSEdHr3bXUBRftF7nanlZEMeg0MqxgBliRBstFdbpJz95SON1HevbWuOsOl1P67v+rGFAcfKlpiyBYzS7Au8KHC1Q2C6K9z0y5s9vBlL3b3Oq1+4xthwvABX5HANXpNn7/xegPF/guCPKrP2ryVDzwUk9xsrOhuCGDGAAAAAAAAAAAAABQIYrVBmW/L7D6/b8Z2BWGADZH+tUY/30BD+/zfP/VoQahfd7n+W+bvaEI/jMEASAABIAAEAACQAAIAAEgwM95B86lpqLCUgHoAAAAAElFTkSuQmCC")
     }
 }
 
