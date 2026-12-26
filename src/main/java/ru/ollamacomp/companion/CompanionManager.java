@@ -2,11 +2,9 @@ package ru.ollamacomp.companion;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.animal.Wolf;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.phys.AABB;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.level.ServerLevel;
 import ru.ollamacomp.config.CompanionConfig;
-import java.util.UUID;
 public final class CompanionManager {
  private CompanionManager(){}
  public static Wolf find(ServerPlayer p){
@@ -16,7 +14,7 @@ public final class CompanionManager {
   Wolf old=find(p); if(old!=null){p.sendSystemMessage(Component.literal("§b[Ollama] §fКомпаньон уже рядом."));return;}
   ServerLevel level=p.serverLevel(); Wolf w=EntityType.WOLF.create(level); if(w==null)return;
   w.moveTo(p.getX()+1,p.getY(),p.getZ()+1,p.getYRot(),0);w.addTag("ollama_companion:"+p.getUUID());
-  w.setCustomName(Component.literal("Ollama"));w.setCustomNameVisible(true);w.setTame(true);w.setOwnerUUID(p.getUUID());
+  w.setCustomName(Component.literal("Ollama"));w.setCustomNameVisible(true);w.setTame(true,false);w.setOwnerUUID(p.getUUID());
   w.setInvulnerable(CompanionConfig.COMPANION_INVULNERABLE.get());level.addFreshEntity(w);
   p.sendSystemMessage(Component.literal("§a[Ollama] §fКомпаньон появился рядом!"));
  }
