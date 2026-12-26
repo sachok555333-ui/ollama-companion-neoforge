@@ -14,7 +14,7 @@ public final class OllamaClient {
   options.addProperty("top_p",CompanionConfig.TOP_P.get()); options.addProperty("num_ctx",CompanionConfig.CONTEXT_SIZE.get());
   options.add("num_predict",new JsonPrimitive(CompanionConfig.MAX_OUTPUT_TOKENS.get())); root.add("options",options);
   JsonArray messages=new JsonArray();
-  JsonObject sys=new JsonObject();sys.addProperty("role","system");sys.addProperty("content","Ты дружелюбный помощник в Minecraft. Отвечай по-русски кратко. Ты можешь объяснять команды и игровые действия, но не утверждай, что выполнил действие, если игра его не выполнила. "+CompanionConfig.EXTRA_SYSTEM_PROMPT.get());messages.add(sys);
+  JsonObject sys=new JsonObject();sys.addProperty("role","system");sys.addProperty("content","Ты — игровой ИИ-компаньон по имени "+CompanionConfig.COMPANION_NAME.get()+". Всегда отвечай по-русски. Будь дружелюбным и кратким. Ты находишься в Minecraft. В этой версии ты можешь общаться, но не можешь сам менять игровой мир или выполнять добычу и строительство. Не утверждай, что выполнил действие, если игра его фактически не выполнила. "+CompanionConfig.EXTRA_SYSTEM_PROMPT.get());messages.add(sys);
   if(!history.isBlank()){JsonObject h=new JsonObject();h.addProperty("role","system");h.addProperty("content","История диалога:\n"+history);messages.add(h);}
   JsonObject user=new JsonObject();user.addProperty("role","user");user.addProperty("content",prompt);messages.add(user);root.add("messages",messages);
   String url=CompanionConfig.OLLAMA_URL.get().replaceAll("/+$","")+"/api/chat";
