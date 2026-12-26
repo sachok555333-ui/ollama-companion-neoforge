@@ -1,16 +1,21 @@
 # Ollama Companion — Minecraft 1.21.1 / NeoForge
 
-This repository contains the NeoForge mod source and GitHub Actions build workflow.
+Русскоязычный мод-компаньон с подключением к локальной Ollama.
 
-## Automatic build
-Open **Actions** → **Build mod JAR** → latest successful run → **Artifacts** and download `ollama-companion-neoforge-1.21.1`. The ZIP contains the compiled mod JAR.
+## Установка и настройка
+- Minecraft 1.21.1, NeoForge 21.1.x, Java 21.
+- Запустите Ollama и установите модель, например: `ollama pull qwen2.5:7b`.
+- После первого запуска откройте настройки мода в меню «Моды» → Ollama Companion → «Настроить» (если кнопка доступна в вашей сборке NeoForge) либо измените `.minecraft/config/ollama_companion-common.toml`.
+- В параметре `model` укажите точное имя установленной модели.
+- Для общения в игровом чате напишите `@ai привет`; также доступны `/ai привет` и `/ollama ask привет`.
 
-## Setup
-- Minecraft 1.21.1 with NeoForge 21.1.x and Java 21.
-- Ollama running at `http://localhost:11434`.
-- Install a model, for example `ollama pull qwen2.5:7b`.
-- Configure `config/ollama_companion-common.toml` after first launch.
-- Chat with `@ai hello` or `/ai hello`.
-- Commands: `/ollama test`, `/ollama status`, `/ollama summon`, `/ollama dismiss`, `/ollama forget`.
+## Команды
+- `/ollama test` — проверить доступность сервера Ollama.
+- `/ollama status` — показать адрес и выбранную модель.
+- `/ollama summon` — призвать текущего тестового компаньона.
+- `/ollama dismiss` — убрать компаньона.
+- `/ollama stop` — очистить очередь задач.
+- `/ollama forget` — очистить историю диалога.
 
-Note: current build provides Ollama chat and a summonable wolf companion. Autonomous mining/building tasks are not yet implemented in this initial GitHub build.
+## Текущие ограничения
+Текущий игровой персонаж пока остаётся приручённым волком. Чат с Ollama работает, но ответ модели пока не преобразуется в игровые действия. Автономная добыча, сбор ресурсов и строительство ещё не реализованы. Настройки разрешений добычи/строительства пока являются заделом и не включают эти функции.
