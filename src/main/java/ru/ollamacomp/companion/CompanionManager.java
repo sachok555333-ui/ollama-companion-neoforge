@@ -11,12 +11,12 @@ public final class CompanionManager {
   return p.serverLevel().getEntitiesOfClass(Wolf.class,p.getBoundingBox().inflate(32),w->w.getTags().contains("ollama_companion:"+p.getUUID())).stream().findFirst().orElse(null);
  }
  public static void summon(ServerPlayer p){
-  Wolf old=find(p); if(old!=null){p.sendSystemMessage(Component.literal("§b[Ollama] §fКомпаньон уже рядом."));return;}
+  Wolf old=find(p); if(old!=null){p.sendSystemMessage(Component.literal("§b[Компаньон] §f"+CompanionConfig.COMPANION_NAME.get()+" уже рядом."));return;}
   ServerLevel level=p.serverLevel(); Wolf w=EntityType.WOLF.create(level); if(w==null)return;
   w.moveTo(p.getX()+1,p.getY(),p.getZ()+1,p.getYRot(),0);w.addTag("ollama_companion:"+p.getUUID());
-  w.setCustomName(Component.literal("Ollama"));w.setCustomNameVisible(true);w.setTame(true,false);w.setOwnerUUID(p.getUUID());
+  w.setCustomName(Component.literal(CompanionConfig.COMPANION_NAME.get()));w.setCustomNameVisible(true);w.setTame(true,false);w.setOwnerUUID(p.getUUID());
   w.setInvulnerable(CompanionConfig.COMPANION_INVULNERABLE.get());level.addFreshEntity(w);
-  p.sendSystemMessage(Component.literal("§a[Ollama] §fКомпаньон появился рядом!"));
+  p.sendSystemMessage(Component.literal("§a[Компаньон] §f"+CompanionConfig.COMPANION_NAME.get()+" появился рядом!"));
  }
  public static boolean dismiss(ServerPlayer p){Wolf w=find(p);if(w==null)return false;w.discard();return true;}
 }
