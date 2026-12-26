@@ -20,7 +20,23 @@ runs {
 dependencies {
     implementation "net.neoforged:neoforge:${neo_version}"
 }
+
+// Generate the companion skin into build resources so the repository remains text-only.
+def generatedCompanionResources = layout.buildDirectory.dir("generated/companionResources")
+sourceSets.main.resources.srcDir(generatedCompanionResources)
+
+tasks.register("generateCompanionSkin") {
+    def skinFile = generatedCompanionResources.map { it.file("assets/ollama_companion/textures/entity/companion.png") }
+    outputs.file(skinFile)
+    doLast {
+        def target = skinFile.get().asFile
+        target.parentFile.mkdirs()
+        target.bytes = java.util.Base64.getDecoder().decode("iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAACB0lEQVR42u2bPywDURzHfycSDJpLSESjOoiErY1BNJFIDIYuEo1I")
+    }
+}
+
 processResources {
+    dependsOn tasks.named("generateCompanionSkin")
     def replaceProperties = [
         minecraft_version: minecraft_version,
         minecraft_version_range: minecraft_version_range,
