@@ -18,6 +18,7 @@ import java.util.UUID;
 
 public class CompanionEntity extends PathfinderMob {
     private static final String OWNER_TAG_PREFIX = "ollama_companion_owner:";
+    private boolean working;
 
     public CompanionEntity(EntityType<? extends PathfinderMob> type, Level level) {
         super(type, level);
@@ -38,6 +39,17 @@ public class CompanionEntity extends PathfinderMob {
         this.goalSelector.addGoal(1, new FollowOwnerGoal(this));
         this.goalSelector.addGoal(2, new LookAtPlayerGoal(this, Player.class, 8.0F));
         this.goalSelector.addGoal(3, new RandomLookAroundGoal(this));
+    }
+
+    public void setWorking(boolean working) {
+        this.working = working;
+        if (working) {
+            this.getNavigation().stop();
+        }
+    }
+
+    public boolean isWorking() {
+        return this.working;
     }
 
     public void setOwner(ServerPlayer player) {
@@ -78,7 +90,7 @@ public class CompanionEntity extends PathfinderMob {
 
         @Override
         public boolean canUse() {
-            if (this.companion.level().isClientSide) {
+            if (this.companion.level().isClientSide || this.companion.isWorking()) {
                 return false;
             }
             this.owner = this.companion.findOwner();
@@ -89,7 +101,8 @@ public class CompanionEntity extends PathfinderMob {
 
         @Override
         public boolean canContinueToUse() {
-            return this.owner != null
+            return !this.companion.isWorking()
+                    && this.owner != null
                     && this.owner.isAlive()
                     && this.companion.distanceToSqr(this.owner) > 6.25D
                     && this.companion.distanceToSqr(this.owner) < 1600.0D;
